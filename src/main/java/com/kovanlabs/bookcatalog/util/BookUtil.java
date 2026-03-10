@@ -58,6 +58,8 @@ public class BookUtil {
         return factory;
     }
 
+    //manages commit/rollback for session
+    //creates a Transaction Manager bean
     @Bean
     public HibernateTransactionManager transactionManager(SessionFactory sessionFactory) {
         return new HibernateTransactionManager(sessionFactory);

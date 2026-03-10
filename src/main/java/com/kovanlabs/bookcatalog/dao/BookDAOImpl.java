@@ -26,7 +26,7 @@ public class BookDAOImpl implements BookDAO {
     @Override
     public List<BookModel> readBook(){
         Session session=sessionFactory.getCurrentSession();
-        return session.createQuery("from BookModel ", BookModel.class).list();
+        return session.createQuery("from BookModel ", BookModel.class).list(); //createQuery(String query, Class resultType)
     }
 
     @Override
@@ -39,7 +39,7 @@ public class BookDAOImpl implements BookDAO {
     @Override
     public String deleteBook(int bookId){
         Session session= sessionFactory.getCurrentSession();
-        BookModel bookModel= session.get(BookModel.class,bookId);
+        BookModel bookModel= session.get(BookModel.class,bookId); //get(EntityClass, PrimaryKey)
         if(bookModel != null){
             session.delete(bookModel);
         }
